@@ -96,11 +96,13 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;display:flex;flex-w
 
   <section>
     <h2>Where it stands</h2>
+    <p class="asof">Measured 2026-12-18. For the live numbers, see <a href="https://github.com/sortyard/sortyard/blob/main/docs/system/where-we-are.md">where we are</a>, which regenerates from the running cluster.</p>
     <ol class="status">
-      <li><span class="dot done"></span><span>Charter and full design spec published before any product code</span></li>
-      <li><span class="dot done"></span><span>Phase 1: API service, Postgres domain schema and event ledger, one Helm chart, and a local replica on kind</span></li>
-      <li><span class="dot done"></span><span>Kernel work under way: a durable workflow engine, item states as one table, and a ledger that records every transition</span></li>
-      <li><span class="dot"></span><span>Next: run one delivery lane end to end, then cut over our own harness</span></li>
+      <li><span class="dot done"></span><span>Runs live on a k3s cluster at the current <code>main</code> commit. The install follows every merge: a change that merges is built and rolled out with no hand action.</span></li>
+      <li><span class="dot done"></span><span>Runs its own backlog. 210 of its 787 tracked items are merged, up to 36 on a day, each admitted through a gate, built by its own agents, and merged to its own repository.</span></li>
+      <li><span class="dot done"></span><span>One command boots the whole system on a throwaway cluster and drives items to merged against a stand-in GitHub, in about five minutes. The service and worker images are public and pull with no login.</span></li>
+      <li><span class="dot done"></span><span>The API is the only door. Its console serves built-in views for an item's timeline, eval runs, the decision log, and Settings &rsaquo; Access (members, roles, tokens), with email notifications over SMTP.</span></li>
+      <li><span class="dot"></span><span>Next: a spec-and-design stage before builds, non-code and ad-hoc jobs, triggers and schedules, and the budget and usage accounting that totals what each lane spent and who it spent.</span></li>
     </ol>
   </section>
 
@@ -112,8 +114,8 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;display:flex;flex-w
   </section>
 
   <footer>
-    <span>Source-available under FSL-1.1-ALv2. Each version becomes Apache-2.0 two years after release.</span>
-    <span>A <a href="https://noncelogic.com">NonceLogic</a> project</span>
+    <span>Open source under the Apache License 2.0.</span>
+    <span>Maintained by Joe Graham. A <a href="https://noncelogic.com">NonceLogic</a> project.</span>
   </footer>
 </div>
 </body>
